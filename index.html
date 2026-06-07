@@ -1,1027 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Franko Xhafi | Cinematic Studio</title>
-  <meta name="description" content="Luxury visual storytelling, cinematic photography, and videography by Franko Xhafi based in Tirana, Albania.">
-  
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@200;300;400;500&display=swap');
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Inter", sans-serif;
-      background-color: #ffffff !important;
-      color: #111111 !important;
-      overflow-x: hidden;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* CUSTOM FINE-ART INTERACTIVE POINTER */
-    #custom-pointer {
-      width: 12px;
-      height: 12px;
-      background: #111111;
-      border-radius: 50%;
-      position: fixed;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 100000;
-      mix-blend-mode: difference;
-      transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
-                  height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
-                  background 0.3s, border-radius 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0px;
-      color: #ffffff;
-      font-family: "Inter", sans-serif;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    body.hovering-media #custom-pointer {
-      width: 70px;
-      height: 70px;
-      background: rgba(255, 255, 255, 0.95);
-      mix-blend-mode: normal;
-      border: 1px solid #111111;
-      color: #111111;
-      font-size: 9px;
-      font-weight: 500;
-    }
-
-    /* Lightbox interaction tweak for pointer readability */
-    body.lightbox-open #custom-pointer {
-      background: rgba(17, 17, 17, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-    }
-
-    /* HIDE DEFAULT CURSOR ON DESKTOP FOR LUXURY FEEL */
-    @media (min-width: 993px) {
-      a, button, .gallery-item, input, select, textarea {
-        cursor: none !important;
-      }
-      body {
-        cursor: none;
-      }
-    }
-
-    /* LOADER SYSTEM */
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: #ffffff;
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
-      opacity: 1;
-      visibility: visible;
-    }
-
-    #loader.fade-out {
-      opacity: 0 !important;
-      visibility: hidden !important;
-      pointer-events: none;
-    }
-
-    .loader-logo {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 24px;
-      font-weight: 300;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      color: #111111;
-      animation: tracking-in 1.2s ease-out forwards;
-    }
-
-    @keyframes tracking-in {
-      0% { letter-spacing: -2px; opacity: 0; }
-      100% { letter-spacing: 8px; opacity: 1; }
-    }
-
-    /* HEADER & NAVIGATION */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      padding: 35px 60px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.9) !important;
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04) !important;
-      z-index: 1000;
-    }
-
-    .logo {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 20px;
-      font-weight: 400;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: #111111 !important;
-    }
-
-    nav {
-      display: flex;
-      gap: 45px;
-    }
-
-    nav a {
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #777777 !important;
-      text-decoration: none;
-      transition: color 0.4s ease;
-      font-weight: 400;
-      position: relative;
-    }
-
-    nav a:hover {
-      color: #000000 !important;
-    }
-
-    /* Luxury sliding underline for nav links */
-    nav a::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      transform: scaleX(0);
-      height: 1px;
-      bottom: -4px;
-      left: 0;
-      background-color: #111111;
-      transform-origin: bottom right;
-      transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    nav a:hover::after {
-      transform: scaleX(1);
-      transform-origin: bottom left;
-    }
-
-    /* HERO AREA CONTAINER WITH SCROLL ENGINE PARALLAX STYLING */
-    .hero-wrapper {
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .hero {
-      min-height: 95vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      background: url("assets/1.webp") center/cover no-repeat !important;
-      margin-top: 0px;
-      transform-origin: center center;
-      will-change: transform, opacity;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.02) !important;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      padding: 60px 50px;
-      background: rgba(255, 255, 255, 0.99) !important;
-      border: 1px solid rgba(0,0,0,0.06) !important;
-      max-width: 650px;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.02) !important;
-      animation: reveal-hero 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-    }
-
-    @keyframes reveal-hero {
-      0% { transform: translateY(30px); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
-
-    /* TYPOGRAPHIC CINEMATIC TEXT DRIFT */
-    .hero h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
-      font-weight: 300;
-      letter-spacing: 7px;
-      text-transform: uppercase;
-      color: #111111 !important;
-      line-height: 1.25;
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
-      animation: cinematicTextReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes cinematicTextReveal {
-      0% {
-        transform: translateY(100%) skewY(4deg);
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(0) skewY(0deg);
-        opacity: 1;
-      }
-    }
-
-    .hero p {
-      margin-top: 20px;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #888888 !important;
-    }
-
-    /* INERTIA MAGNETIC HOVER ON INTERACTION POINTS */
-    .btn, .submit-btn {
-      display: inline-block;
-      margin-top: 35px;
-      padding: 14px 35px;
-      background: #111111 !important;
-      color: #ffffff !important;
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      border-radius: 0 !important;
-      transition: background 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
-                  transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
-                  letter-spacing 0.4s ease !important;
-    }
-
-    .btn:hover, .submit-btn:hover {
-      background: #333333 !important;
-      transform: scale(1.03) translateY(-2px);
-      letter-spacing: 4px;
-    }
-
-    /* PREMIUM SCROLL REVEAL EFFECT */
-    .reveal-section {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), 
-                  transform 1s cubic-bezier(0.25, 1, 0.5, 1);
-    }
-
-    .reveal-section.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* SECTIONS */
-    section {
-      padding: 160px 10% !important;
-      position: relative;
-      z-index: 1;
-      background: #ffffff !important;
-      border-bottom: 1px solid #f8f8f8 !important;
-    }
-
-    .container {
-      max-width: 1150px;
-      margin: auto;
-    }
-
-    h2 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 32px;
-      font-weight: 300;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 70px;
-      color: #111111 !important;
-      text-align: left;
-    }
-
-    #about p {
-      font-size: 20px;
-      font-weight: 300;
-      max-width: 800px;
-      line-height: 1.95;
-      color: #222222 !important;
-      text-align: left;
-    }
-
-    /* GALLERY MASONRY WITH SOFT INTERACTIVE PORTFOLIO POP */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr) !important;
-      gap: 55px 40px !important;
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    .gallery:has(.gallery-item:hover) .gallery-item:not(:hover) {
-      opacity: 0.5;
-      filter: grayscale(20%);
-    }
-
-    .gallery-item {
-      width: 100%;
-      background: #ffffff !important;
-      border: 1px solid #eef2f3 !important;
-      padding: 16px !important;
-      border-radius: 0 !important;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
-                  box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1),
-                  opacity 0.5s ease,
-                  filter 0.5s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.03);
-    }
-
-    .gallery-item img, 
-    .gallery-item video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    video::-webkit-media-controls {
-      display:none !important;
-    }
-    video {
-      object-fit: cover;
-    }
-
-    /* GRID TRACK MAPS */
-    .gi-tall     { grid-column: span 4; height: 550px; }
-    .gi-wide     { grid-column: span 8; height: 390px; }
-    .gi-medium   { grid-column: span 6; height: 440px; }
-    .gi-small    { grid-column: span 4; height: 340px; margin-top: 50px; }
-    .gi-shifted  { grid-column: span 5; height: 480px; margin-top: -30px; }
-    .gi-endpiece { grid-column: span 7; height: 420px; }
-
-    /* PLANNER SYSTEM CONTAINER WORK */
-    .planner-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: start;
-    }
-
-    form {
-      max-width: 100%;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 16px 0px !important;
-      border: none !important;
-      border-bottom: 1px solid #dddddd !important;
-      background: transparent !important;
-      color: #111111 !important;
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-      border-radius: 0 !important;
-      transition: border-color 0.3s;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-bottom: 1px solid #111111 !important;
-    }
-
-    textarea {
-      height: 110px;
-      resize: none;
-    }
-
-    input[type="date"] {
-      text-transform: uppercase;
-      font-size: 12px;
-      letter-spacing: 1px;
-    }
-
-    .submit-btn {
-      padding: 15px 45px !important;
-      border: none !important;
-      margin-top: 10px;
-      cursor: pointer;
-      align-self: flex-start;
-    }
-
-    .whatsapp {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 35px;
-      border: 1px solid #111111 !important;
-      background: transparent !important;
-      padding: 14px 35px !important;
-      color: #111111 !important;
-      text-decoration: none;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      border-radius: 0 !important;
-      transition: background 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
-                  color 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
-                  transform 0.4s cubic-bezier(0.25, 1, 0.5, 1) !important;
-      width: max-content;
-    }
-
-    .whatsapp:hover {
-      background: #111111 !important;
-      color: #ffffff !important;
-      transform: scale(1.03) translateY(-2px);
-    }
-
-    #contact p {
-      text-align: left;
-      font-size: 16px;
-      margin-bottom: 14px;
-      color: #444444 !important;
-    }
-
-    #contact a {
-      color: #111111 !important;
-    }
-
-    /* THEATER-MODE LUXURY DARK LIGHTBOX SYSTEM */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.98) !important;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100000;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s;
-      padding: 60px;
-    }
-
-    #lightbox.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
-    #lightbox-content-wrapper {
-      max-width: 85%;
-      max-height: 85vh;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
-      background: #111111 !important;
-      padding: 16px !important;
-      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.4) !important;
-      transform: scale(0.95);
-      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-      position: relative;
-    }
-
-    #lightbox.active #lightbox-content-wrapper {
-      transform: scale(1);
-    }
-
-    #lightbox-media {
-      width: 100%;
-      max-height: 78vh;
-      object-fit: contain;
-      display: block;
-    }
-
-    /* FOOTER */
-    footer {
-      text-align: left;
-      padding: 50px 10% !important;
-      background: #ffffff !important;
-      border-top: 1px solid #f5f5f5 !important;
-    }
-
-    footer p {
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: #999999 !important;
-      text-transform: uppercase;
-    }
-
-    /* RESPONSIVE STRUCTURE SYSTEM */
-    .menu-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      z-index: 2000;
-    }
-
-    .menu-toggle span {
-      display: block;
-      width: 20px;
-      height: 1.5px;
-      background: #111111 !important;
-      transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-
-    @media (max-width: 992px) {
-      .gallery { display: flex !important; flex-direction: column !important; gap: 40px !important; }
-      .gallery-item { height: 420px !important; margin-top: 0 !important; }
-      section { padding: 100px 6% !important; }
-      header { padding: 25px 40px; }
-      #custom-pointer { display: none !important; } 
-    }
-
-    @media (max-width: 850px) {
-      .planner-grid {
-        grid-template-columns: 1fr !important;
-        gap: 40px !important;
-      }
-      #plannerManifest {
-        position: static !important;
-        padding: 30px 20px !important;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .menu-toggle { display: flex; }
-      nav {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 100%;
-        height: 100vh;
-        background: #ffffff !important;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 35px;
-        transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-      }
-      nav.mobile-active { right: 0; }
-      nav a { color: #111111 !important; font-size: 14px; }
-      
-      .menu-toggle.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-      .menu-toggle.open span:nth-child(2) { opacity: 0; }
-      .menu-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franko Xhafi | Cinematic Studio</title>
+<meta name="description" content="Cinematic photography & videography by Franko Xhafi — Tirana, Albania.">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a08;
+  --bg2:#111110;
+  --bg3:#1a1a18;
+  --gold:#c8a96e;
+  --gold2:#e8c98e;
+  --offwhite:#f0ede6;
+  --muted:#666660;
+  --border:rgba(200,169,110,0.15);
+  --serif:'Playfair Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--offwhite);font-family:var(--sans);font-weight:300;overflow-x:hidden;cursor:none;-webkit-font-smoothing:antialiased}
+ 
+/* CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s,border .3s}
+.cursor.big{width:56px;height:56px;background:transparent;border:1px solid var(--gold);font-size:9px;color:var(--gold);display:flex;align-items:center;justify-content:center;letter-spacing:2px;text-transform:uppercase;font-family:var(--sans)}
+ 
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99998;display:flex;align-items:center;justify-content:center;transition:opacity .8s ease,visibility .8s}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.loader-inner{text-align:center}
+.loader-name{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:6px;text-transform:uppercase;color:var(--offwhite);animation:fadeUp 1.2s ease forwards}
+.loader-line{width:0;height:1px;background:var(--gold);margin:16px auto 0;animation:lineGrow 1s .4s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrow{from{width:0}to{width:80px}}
+ 
+/* HEADER */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to bottom,rgba(10,10,8,.92),transparent);transition:padding .3s}
+header.scrolled{background:rgba(10,10,8,.96);padding:18px 60px;border-bottom:1px solid var(--border)}
+.logo-text{font-family:var(--serif);font-size:18px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:var(--offwhite);text-decoration:none}
+nav{display:flex;align-items:center;gap:40px}
+nav a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative}
+nav a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.menu-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer}
+.menu-toggle span{display:block;width:20px;height:1px;background:var(--offwhite);transition:transform .3s,opacity .3s}
+.menu-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+ 
+/* HERO */
+.hero{height:100vh;display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--serif);font-size:28vw;font-weight:700;color:rgba(200,169,110,0.04);letter-spacing:-10px;white-space:nowrap;pointer-events:none;user-select:none;line-height:1;animation:bgDrift 20s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-51%) scale(1.03)}}
+.hero-content{animation:heroReveal 1.4s .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes heroReveal{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+.hero-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.hero-divider{width:50px;height:1px;background:var(--gold);margin-bottom:28px;opacity:.6}
+.hero h1{font-family:var(--serif);font-size:clamp(3.5rem,8vw,7rem);font-weight:400;line-height:1.05;color:var(--offwhite);margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:45px}
+.hero-scroll{position:absolute;right:60px;bottom:80px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-scroll span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollPulse 2.2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.2;transform:scaleY(.5) translateY(-10px)}50%{opacity:1;transform:scaleY(1) translateY(0)}}
+ 
+/* REEL STRIP */
+.reel-strip{width:100%;overflow:hidden;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);height:3px}
+.reel-bar{height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px);animation:reel 4s linear infinite;width:200%}
+@keyframes reel{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ 
+/* SECTIONS */
+section{padding:130px 60px}
+.section-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:55px;display:flex;align-items:center;gap:20px}
+.section-eyebrow::after{content:'';flex:1;height:1px;background:var(--border);max-width:200px}
+ 
+/* GALLERY */
+.gallery-wrap{max-width:1300px;margin:0 auto}
+.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.gi{overflow:hidden;position:relative;cursor:none;background:var(--bg3)}
+.gi::before{content:'';position:absolute;inset:0;background:rgba(10,10,8,.35);z-index:1;transition:opacity .6s}
+.gi:hover::before{opacity:0}
+.gi img,.gi video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.25,1,.5,1)}
+.gi:hover img,.gi:hover video{transform:scale(1.05)}
+.gi-meta{position:absolute;bottom:0;left:0;right:0;padding:20px 22px;z-index:2;background:linear-gradient(transparent,rgba(10,10,8,.75));transform:translateY(6px);opacity:0;transition:all .4s}
+.gi:hover .gi-meta{opacity:1;transform:translateY(0)}
+.gi-meta span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+.gi-1{grid-column:span 5;height:520px}
+.gi-2{grid-column:span 7;height:360px}
+.gi-3{grid-column:span 4;height:400px;margin-top:-160px}
+.gi-4{grid-column:span 3;height:280px}
+.gi-5{grid-column:span 5;height:320px}
+.gi-6{grid-column:span 7;height:450px}
+.gi-7{grid-column:span 5;height:400px}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+ 
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;background:rgba(5,5,4,.97);z-index:90000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;padding:50px}
+#lightbox.active{opacity:1;visibility:visible}
+#lb-wrap{max-width:88%;max-height:88vh;transform:scale(.95);transition:transform .5s cubic-bezier(.25,1,.5,1)}
+#lightbox.active #lb-wrap{transform:scale(1)}
+#lb-media{max-height:85vh;max-width:100%;object-fit:contain;display:block;border:1px solid var(--border)}
+#lb-close{position:fixed;top:28px;right:40px;background:none;border:none;color:var(--muted);font-size:28px;cursor:pointer;z-index:90001;font-family:var(--sans);font-weight:200;transition:color .3s}
+#lb-close:hover{color:var(--gold)}
+#lb-nav{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);display:flex;gap:24px;z-index:90001}
+#lb-nav button{background:none;border:1px solid var(--border);color:var(--muted);padding:8px 20px;font-family:var(--sans);font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .3s}
+#lb-nav button:hover{border-color:var(--gold);color:var(--gold)}
+ 
+/* BOOKING */
+#booking{background:var(--bg2)}
+.booking-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:start}
+.booking-form{display:flex;flex-direction:column;gap:32px}
+.field-group{display:flex;flex-direction:column;gap:8px}
+.field-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.field-input{background:transparent;border:none;border-bottom:1px solid rgba(200,169,110,.18);padding:12px 0;color:var(--offwhite);font-family:var(--sans);font-size:14px;font-weight:300;outline:none;width:100%;transition:border-color .3s;appearance:none;-webkit-appearance:none}
+.field-input:focus{border-bottom-color:var(--gold)}
+.field-input option{background:var(--bg2);color:var(--offwhite)}
+.field-input[type=range]{border:none;padding:6px 0;cursor:pointer;accent-color:var(--gold)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cb-group{display:flex;flex-direction:column;gap:14px}
+.cb-item{display:flex;align-items:center;gap:12px;cursor:pointer}
+.cb-box{width:16px;height:16px;border:1px solid rgba(200,169,110,.3);flex-shrink:0;position:relative;transition:border-color .3s,background .3s}
+.cb-box.checked{border-color:var(--gold);background:var(--gold)}
+.cb-box.checked::after{content:'';position:absolute;top:3px;left:5px;width:4px;height:8px;border-right:1.5px solid var(--bg);border-bottom:1.5px solid var(--bg);transform:rotate(45deg)}
+.cb-label{font-size:13px;color:var(--offwhite)}
+.submit-btn{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:14px 40px;font-family:var(--sans);font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:all .4s;align-self:flex-start;font-weight:400}
+.submit-btn:hover{background:var(--gold);color:var(--bg)}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed}
+#msg{font-size:13px;min-height:20px;margin-top:4px}
+.summary-card{background:var(--bg);border:1px solid var(--border);padding:40px;position:sticky;top:120px}
+.summary-title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--offwhite);margin-bottom:30px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.s-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;font-size:13px}
+.s-row .k{color:var(--muted)}
+.s-row .v{color:var(--offwhite);text-align:right;max-width:190px}
+.s-tier{margin-top:35px;padding-top:25px;border-top:1px dashed rgba(200,169,110,.2);text-align:center}
+.s-tier-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.s-tier-name{font-family:var(--serif);font-size:24px;font-weight:400;font-style:italic;color:var(--gold)}
+ 
+/* CONTACT */
+#contact{}
+.contact-big{font-family:var(--serif);font-size:clamp(2rem,5vw,4.5rem);font-weight:400;font-style:italic;color:var(--offwhite);line-height:1.1;margin-bottom:50px}
+.contact-links{display:flex;flex-direction:column;gap:12px;margin-bottom:0}
+.contact-links p{font-size:15px;color:var(--muted)}
+.contact-links a{color:var(--offwhite);text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:1px;transition:color .3s,border-color .3s}
+.contact-links a:hover{color:var(--gold);border-color:var(--gold)}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:transparent;border:1px solid rgba(200,169,110,.3);color:var(--gold);padding:14px 32px;font-family:var(--sans);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;margin-top:40px;transition:all .4s}
+.wa-btn:hover{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+ 
+/* FOOTER */
+footer{padding:36px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+ 
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .9s ease,transform .9s ease}
+.reveal.active{opacity:1;transform:translateY(0)}
+ 
+/* RESPONSIVE */
+@media(max-width:992px){
+  header{padding:22px 28px}
+  section{padding:90px 28px}
+  .hero{padding:0 28px 60px}
+  .booking-wrap{grid-template-columns:1fr;gap:44px}
+  .summary-card{position:static}
+  .field-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:28px}
+  .hero-scroll{display:none}
+  .hero-bg-text{font-size:40vw}
+}
+@media(max-width:768px){
+  .gallery-grid{display:flex;flex-direction:column}
+  .gi{height:280px!important;margin-top:0!important;grid-column:auto!important}
+  .menu-toggle{display:flex}
+  nav{position:fixed;top:0;right:-100%;width:100%;height:100vh;background:var(--bg2);flex-direction:column;justify-content:center;align-items:center;gap:36px;transition:right .4s cubic-bezier(.25,1,.5,1)}
+  nav.open{right:0}
+  nav a{font-size:14px}
+}
+</style>
 </head>
 <body>
-
-<div id="custom-pointer"></div>
-
+ 
+<div class="cursor" id="cur"></div>
+ 
+<!-- LOADER -->
 <div id="loader">
-  <div class="loader-logo">FRANKO XHAFI</div>
+  <div class="loader-inner">
+    <div class="loader-name">Franko Xhafi</div>
+    <div class="loader-line"></div>
+  </div>
 </div>
-
-<header>
-  <div class="logo">FRANKO XHAFI</div>
-  
-  <button class="menu-toggle" aria-label="Toggle Navigation">
-    <span></span>
-    <span></span>
-    <span></span>
+ 
+<!-- HEADER -->
+<header id="hdr">
+  <a href="#home" class="logo-text">Franko Xhafi</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
   </button>
-
   <nav id="mainNav">
-    <a href="#about">About</a>
     <a href="#work">Work</a>
     <a href="#booking">Booking</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
-
-<div class="hero-wrapper">
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Cinematic Film & Photo</h1>
-      <p>Luxury visual storytelling from Tirana</p>
-      <a href="#booking" class="btn">Book Now</a>
-    </div>
-  </section>
-</div>
-
-<section id="about" class="reveal-section">
-  <div class="container">
-    <h2>About Me</h2>
-    <p>Hi, I’m Franko — a photographer & videographer focused on cinematic storytelling, catching raw emotions and luxury perspectives.</p>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-text">FX</div>
+  <div class="hero-content">
+    <span class="hero-label">Tirana, Albania — Cinematic Studio</span>
+    <div class="hero-divider"></div>
+    <h1>Light.<br><em>Frame.</em><br>Story.</h1>
+    <p class="hero-sub">Photography &amp; Videography</p>
+    <a href="#booking" class="submit-btn" style="text-decoration:none;display:inline-block">Commission a Project</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
   </div>
 </section>
-
-<section id="work" class="reveal-section">
-  <div class="container">
-    <h2>Selected Work</h2>
-    
-    <div class="gallery">
-      <div class="gallery-item gi-tall" data-type="img" data-src="assets/1.webp">
-        <img src="assets/1.webp" alt="Cinematic editorial portrait photography by Franko Xhafi" loading="lazy">
+ 
+<div class="reel-strip"><div class="reel-bar"></div></div>
+ 
+<!-- GALLERY -->
+<section id="work">
+  <div class="gallery-wrap">
+    <div class="section-eyebrow reveal">Selected Work</div>
+    <div class="gallery-grid reveal" id="gallery">
+ 
+      <div class="gi gi-1" data-type="img" data-src="assets/1.webp">
+        <img src="assets/1.webp" alt="Portrait editorial by Franko Xhafi" loading="lazy">
+        <div class="gi-meta"><span>Portrait · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-wide" data-type="video" data-src="assets/video1.mp4">
-        <video autoplay loop muted playsinline aria-label="Cinematic video project reel by Franko Xhafi">
+ 
+      <div class="gi gi-2" data-type="video" data-src="assets/video1.mp4">
+        <video autoplay loop muted playsinline>
           <source src="assets/video1.mp4" type="video/mp4">
         </video>
+        <div class="gi-meta"><span>Film Reel · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-medium" data-type="img" data-src="assets/2.webp">
-        <img src="assets/2.webp" alt="Luxury visual concept shoot in Tirana" loading="lazy">
+ 
+      <div class="gi gi-3" data-type="img" data-src="assets/2.webp">
+        <img src="assets/2.webp" alt="Luxury editorial shoot" loading="lazy">
+        <div class="gi-meta"><span>Editorial · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-small" data-type="img" data-src="assets/3.webp">
-        <img src="assets/3.webp" alt="Street style cinematic photography" loading="lazy">
+ 
+      <div class="gi gi-4" data-type="img" data-src="assets/3.webp">
+        <img src="assets/3.webp" alt="Street photography Tirana" loading="lazy">
+        <div class="gi-meta"><span>Street · 2023</span></div>
       </div>
-      
-      <div class="gallery-item gi-shifted" data-type="img" data-src="assets/4.webp">
-        <img src="assets/4.webp" alt="High-end event photography" loading="lazy">
+ 
+      <div class="gi gi-5" data-type="img" data-src="assets/4.webp">
+        <img src="assets/4.webp" alt="Event photography" loading="lazy">
+        <div class="gi-meta"><span>Event · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-endpiece" data-type="video" data-src="assets/video2.mp4">
-        <video autoplay loop muted playsinline aria-label="Commercial videography portfolio clip">
+ 
+      <div class="gi gi-6" data-type="video" data-src="assets/video2.mp4">
+        <video autoplay loop muted playsinline>
           <source src="assets/video2.mp4" type="video/mp4">
         </video>
+        <div class="gi-meta"><span>Film · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-tall" data-type="img" data-src="assets/5.webp">
-        <img src="assets/5.webp" alt="Cinematic studio portrait session" loading="lazy">
+ 
+      <div class="gi gi-7" data-type="img" data-src="assets/5.webp">
+        <img src="assets/5.webp" alt="Studio session" loading="lazy">
+        <div class="gi-meta"><span>Studio · 2024</span></div>
       </div>
-      
-      <div class="gallery-item gi-medium" data-type="img" data-src="assets/6.webp">
-        <img src="assets/6.webp" alt="Landscape digital storytelling imagery" loading="lazy">
-      </div>
-      
-      <div class="gallery-item gi-small" data-type="img" data-src="assets/7.webp">
-        <img src="assets/7.webp" alt="Creative fashion photography work" loading="lazy">
-      </div>
+ 
     </div>
   </div>
 </section>
-
-<section id="booking" class="reveal-section">
-  <div class="container">
-    <h2>Project Commissions</h2>
-    <p style="font-size: 14px; color: #666; margin-top: -50px; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 1px;">Customize your production experience below.</p>
-
-    <div class="planner-grid">
-      <!-- Left Side: Interactive Controls -->
-      <form id="bookingForm">
-        <input type="text" id="name" placeholder="Name" required>
-        <input type="email" id="email" placeholder="Email" required>
-        <input type="text" id="phone" placeholder="Phone" required>
-
-        <div class="select-wrapper">
-          <label style="font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #888;">Production Type</label>
-          <select id="service" required style="padding-top: 5px !important;">
+ 
+<div class="reel-strip"><div class="reel-bar"></div></div>
+ 
+<!-- BOOKING -->
+<section id="booking">
+  <div class="gallery-wrap">
+    <div class="section-eyebrow reveal">Commission a Project</div>
+    <div class="booking-wrap">
+      <form class="booking-form reveal" id="bookingForm">
+ 
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Name</label>
+            <input class="field-input" id="fname" type="text" placeholder="Your full name" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <input class="field-input" id="femail" type="email" placeholder="your@email.com" required>
+          </div>
+        </div>
+ 
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Phone</label>
+            <input class="field-input" id="fphone" type="text" placeholder="+355 ...">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Date</label>
+            <input class="field-input" id="fdate" type="date" required>
+          </div>
+        </div>
+ 
+        <div class="field-group">
+          <label class="field-label">Production Type</label>
+          <select class="field-input" id="fservice">
             <option value="Photography">Cinematic Photography</option>
             <option value="Videography">Cinematic Videography</option>
-            <option value="Wedding">Wedding / Love Story Feature</option>
+            <option value="Wedding">Wedding / Love Story</option>
             <option value="Event">High-End Event Coverage</option>
           </select>
         </div>
-
-        <div style="margin-top: 10px;">
-          <label style="font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #888; display: block; margin-bottom: 10px;">
-            Estimated Coverage Time: <span id="hoursDisplay" style="color: #111; font-weight: 500;">4 Hours</span>
-          </label>
-          <input type="range" id="hoursRange" min="2" max="12" value="4" step="1" style="border: none !important; padding: 0 !important; cursor: pointer;">
+ 
+        <div class="field-group">
+          <label class="field-label">Coverage Duration — <span id="hrLabel" style="color:var(--gold)">4 hours</span></label>
+          <input type="range" class="field-input" id="fhours" min="2" max="12" step="1" value="4">
         </div>
-
-        <div style="margin-top: 10px;">
-          <label style="font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #888; display: block; margin-bottom: 15px;">Additional Master Deliverables</label>
-          <div style="display: flex; flex-direction: column; gap: 15px;">
-            <label style="font-size: 13px; display: flex; align-items: center; gap: 10px;">
-              <input type="checkbox" id="addDrone" style="width: auto; padding: 0 !important; border: 1px solid #111;"> FPV / Cinematic Drone Footage
-            </label>
-            <label style="font-size: 13px; display: flex; align-items: center; gap: 10px;">
-              <input type="checkbox" id="addExpedited" style="width: auto; padding: 0 !important; border: 1px solid #111;"> Express Post-Production (48hr Delivery)
-            </label>
+ 
+        <div class="field-group">
+          <label class="field-label">Add-ons</label>
+          <div class="cb-group">
+            <div class="cb-item" id="cbDroneItem">
+              <div class="cb-box" id="cbDroneBox"></div>
+              <span class="cb-label">FPV / Cinematic Drone Footage</span>
+            </div>
+            <div class="cb-item" id="cbExpItem">
+              <div class="cb-box" id="cbExpBox"></div>
+              <span class="cb-label">Express Delivery (48h Turnaround)</span>
+            </div>
           </div>
         </div>
-
-        <input type="date" id="date" required>
-        <textarea id="message" placeholder="Specific Visual Concepts / Creative Requests"></textarea>
-
-        <button type="submit" class="submit-btn">Send Booking Request</button>
-      </form>
-
-      <!-- Right Side: Live Luxury Summary Manifest -->
-      <div id="plannerManifest" style="border: 1px solid #111; padding: 40px; background: #fafafa; position: sticky; top: 140px;">
-        <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; border-bottom: 1px solid #e5e5e5; padding-bottom: 15px;">
-          Commission Summary
-        </h3>
-        <div style="display: flex; flex-direction: column; gap: 20px; font-size: 13px; letter-spacing: 0.5px;">
-          <div style="display: flex; justify-content: space-between;"><span style="color: #777;">Production Tier:</span> <span id="manifestService" style="font-weight: 500;">Photography</span></div>
-          <div style="display: flex; justify-content: space-between;"><span style="color: #777;">Duration Focus:</span> <span id="manifestHours" style="font-weight: 500;">4 Hours Session</span></div>
-          <div style="display: flex; justify-content: space-between;"><span style="color: #777;">Drone Unit:</span> <span id="manifestDrone" style="font-weight: 500;">Excluded</span></div>
-          <div style="display: flex; justify-content: space-between;"><span style="color: #777;">Turnaround:</span> <span id="manifestSpeed" style="font-weight: 500;">Standard (Fine-Art Polish)</span></div>
+ 
+        <div class="field-group">
+          <label class="field-label">Creative Brief</label>
+          <textarea class="field-input" id="fmsg" placeholder="Describe your vision, mood references, locations…" style="resize:none;height:100px;padding-top:12px"></textarea>
         </div>
-        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px dashed #ccc; text-align: center;">
-          <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #888;">Estimated Package Scope</p>
-          <p id="manifestScaleRating" style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;">Premium Studio Editorial</p>
+ 
+        <button type="submit" class="submit-btn" id="submitBtn">Send Request</button>
+        <div id="msg"></div>
+ 
+      </form>
+ 
+      <div class="summary-card reveal">
+        <div class="summary-title">Commission Brief</div>
+        <div class="s-row"><span class="k">Production</span><span class="v" id="sService">Photography</span></div>
+        <div class="s-row"><span class="k">Duration</span><span class="v" id="sHours">4 hours</span></div>
+        <div class="s-row"><span class="k">Drone Unit</span><span class="v" id="sDrone">Not included</span></div>
+        <div class="s-row"><span class="k">Turnaround</span><span class="v" id="sSpeed">Standard</span></div>
+        <div class="s-tier">
+          <div class="s-tier-label">Project Tier</div>
+          <div class="s-tier-name" id="sTier">Premium Editorial</div>
         </div>
       </div>
     </div>
-
-    <p id="bookingMessage" style="margin-top: 15px; font-weight: 500; text-align: left;"></p>
-
-    <a class="whatsapp" href="https://wa.me/355683694412" target="_blank" rel="noopener noreferrer">
-      Direct Creative Consultation via WhatsApp
+  </div>
+</section>
+ 
+<div class="reel-strip"><div class="reel-bar"></div></div>
+ 
+<!-- CONTACT -->
+<section id="contact">
+  <div class="gallery-wrap">
+    <div class="section-eyebrow reveal">Get in Touch</div>
+    <p class="contact-big reveal">Let's make<br>something<br><em>unforgettable.</em></p>
+    <div class="contact-links reveal">
+      <p>Email — <a href="mailto:Frankoxhafi20@gmail.com">Frankoxhafi20@gmail.com</a></p>
+      <p>Instagram — <a href="https://instagram.com/shotbyxhafi" target="_blank" rel="noopener">@shotbyxhafi</a></p>
+      <p>Location — Tirana, Albania</p>
+    </div>
+    <a class="wa-btn" href="https://wa.me/355683694412" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      WhatsApp Consultation
     </a>
   </div>
 </section>
-
-<section id="contact" class="reveal-section">
-  <div class="container">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:Frankoxhafi20@gmail.com" style="color: inherit; text-decoration: underline;">Frankoxhafi20@gmail.com</a></p>
-    <p>Instagram: <a href="https://instagram.com/shotbyxhafi" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">@shotbyxhafi</a></p>
-    <p>Location: Tirana, Albania</p>
-  </div>
-</section>
-
+ 
+<!-- LIGHTBOX -->
 <div id="lightbox">
-  <div id="lightbox-content-wrapper">
-    <div id="lightbox-target"></div>
+  <button id="lb-close" aria-label="Close">&times;</button>
+  <div id="lb-wrap">
+    <div id="lb-target"></div>
+  </div>
+  <div id="lb-nav">
+    <button id="lb-prev">← Prev</button>
+    <button id="lb-next">Next →</button>
   </div>
 </div>
-
+ 
 <footer>
-  <p>© Megi.B All rights reserved</p>
+  <p>© 2025 Franko Xhafi — All rights reserved</p>
+  <p>Built by Megi Baduni</p>
 </footer>
-
+ 
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  
-  // 1. DISMISS INITIAL VEIL
-  const loader = document.getElementById("loader");
-  if (loader) {
-    setTimeout(() => {
-      loader.classList.add("fade-out");
-    }, 500); 
-  }
-
-  // 2. MOBILE HAMBURGER MECHANICS
-  const menuToggle = document.querySelector(".menu-toggle");
-  const mainNav = document.getElementById("mainNav");
-  const navLinks = document.querySelectorAll("nav a");
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
-      menuToggle.classList.toggle("open");
-      mainNav.classList.toggle("mobile-active");
-    });
-
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        menuToggle.classList.remove("open");
-        mainNav.classList.remove("mobile-active");
-      });
-    });
-  }
-
-  // 3. DETACHED CUSTOM INTERACTIVE POINTER ENGINE
-  const pointer = document.getElementById("custom-pointer");
-  const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
-  let currentActiveIndex = -1;
-
-  window.addEventListener("mousemove", (e) => {
-    pointer.style.left = e.clientX + "px";
-    pointer.style.top = e.clientY + "px";
+document.addEventListener('DOMContentLoaded', () => {
+ 
+  // LOADER
+  const loader = document.getElementById('loader');
+  setTimeout(() => loader.classList.add('out'), 600);
+ 
+  // CUSTOM CURSOR
+  const cur = document.getElementById('cur');
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function anim() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    cur.style.left = cx + 'px';
+    cur.style.top = cy + 'px';
+    requestAnimationFrame(anim);
+  })();
+ 
+  // HEADER SCROLL
+  const hdr = document.getElementById('hdr');
+  window.addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', window.scrollY > 60);
   });
-
-  galleryItems.forEach((item, index) => {
-    item.addEventListener("mouseenter", () => {
-      document.body.classList.add("hovering-media");
-      const type = item.getAttribute("data-type");
-      pointer.innerText = (type === "video") ? "PLAY" : "VIEW";
+ 
+  // MOBILE NAV
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('open');
+    mainNav.classList.toggle('open');
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menuToggle.classList.remove('open');
+    mainNav.classList.remove('open');
+  }));
+ 
+  // GALLERY CURSOR
+  const galleryItems = Array.from(document.querySelectorAll('.gi'));
+  galleryItems.forEach(g => {
+    g.addEventListener('mouseenter', () => {
+      cur.classList.add('big');
+      cur.textContent = g.dataset.type === 'video' ? 'PLAY' : 'VIEW';
     });
-
-    item.addEventListener("mouseleave", () => {
-      document.body.classList.remove("hovering-media");
-      pointer.innerText = "";
+    g.addEventListener('mouseleave', () => {
+      cur.classList.remove('big');
+      cur.textContent = '';
     });
   });
-
-  // 4. SCROLL REVEAL TRIGGERS & HERO CINEMATIC TRANSITION
-  const sections = document.querySelectorAll(".reveal-section");
-  const hero = document.querySelector('.hero');
-
-  const handleScrollMechanics = () => {
-    let scrollPos = window.scrollY;
-
-    // Fluid Hero Parallax Fade Out Engine
-    if (scrollPos < window.innerHeight) {
-      hero.style.transform = `scale(${1 + scrollPos * 0.0003})`;
-      hero.style.opacity = `${1 - scrollPos / window.innerHeight}`;
-    }
-
-    // Classic Section Reveal
-    sections.forEach(sec => {
-      const secTop = sec.getBoundingClientRect().top;
-      const windowHeight = window.innerHeight * 0.85;
-      if (secTop < windowHeight) {
-        sec.classList.add("active");
-      }
-    });
-  };
-
-  window.addEventListener("scroll", handleScrollMechanics);
-  handleScrollMechanics(); 
-
-  // 5. LIGHTBOX MANAGER WITH KEYBOARD TRACKING
-  const lightbox = document.getElementById("lightbox");
-  const lightboxWrapper = document.getElementById("lightbox-content-wrapper");
-  const lightboxTarget = document.getElementById("lightbox-target");
-
-  const renderLightboxContent = (index) => {
-    if (index < 0 || index >= galleryItems.length) return;
-    currentActiveIndex = index;
-    const item = galleryItems[index];
-    const type = item.getAttribute("data-type");
-    const source = item.getAttribute("data-src");
-
-    if (type === "img") {
-      lightboxTarget.innerHTML = `<img id="lightbox-media" src="${source}" alt="Franko Xhafi Fine Art Presentation">`;
-    } else if (type === "video") {
-      lightboxTarget.innerHTML = `
-        <video id="lightbox-media" autoplay loop playsinline controls style="max-height:78vh; width:100%;">
-          <source src="${source}" type="video/mp4">
-        </video>`;
-      
-      const lightboxVideo = lightboxTarget.querySelector("video");
-      if (lightboxVideo) {
-        lightboxVideo.muted = false;
-        lightboxVideo.volume = 0.7;
-      }
-    }
-  };
-
-  galleryItems.forEach((item, index) => {
-    item.addEventListener("click", () => {
-      document.body.classList.add("lightbox-open");
-      renderLightboxContent(index);
-      lightbox.classList.add("active");
-    });
-  });
-
-  const closeLightbox = () => {
-    document.body.classList.remove("lightbox-open");
-    lightbox.classList.remove("active");
-    setTimeout(() => { lightboxTarget.innerHTML = ""; currentActiveIndex = -1; }, 400);
-  };
-
-  // Keyboard Slider Triggers
-  window.addEventListener("keydown", (e) => {
-    if (!lightbox.classList.contains("active")) return;
-    
-    if (e.key === "Escape") {
-      closeLightbox();
-    } else if (e.key === "ArrowRight") {
-      const nextIndex = (currentActiveIndex + 1) % galleryItems.length;
-      renderLightboxContent(nextIndex);
-    } else if (e.key === "ArrowLeft") {
-      const prevIndex = (currentActiveIndex - 1 + galleryItems.length) % galleryItems.length;
-      renderLightboxContent(prevIndex);
-    }
-  });
-
-  lightboxWrapper.addEventListener("click", (e) => {
-    e.stopPropagation();
-  });
-
-  lightbox.addEventListener("click", closeLightbox);
-
-  // ==========================================
-  // GAME-CHANGER INTERACTIVE PLANNER LOGIC
-  // ==========================================
-  const serviceInput = document.getElementById("service");
-  const hoursRange = document.getElementById("hoursRange");
-  const hoursDisplay = document.getElementById("hoursDisplay");
-  const addDrone = document.getElementById("addDrone");
-  const addExpedited = document.getElementById("addExpedited");
-
-  const manifestService = document.getElementById("manifestService");
-  const manifestHours = document.getElementById("manifestHours");
-  const manifestDrone = document.getElementById("manifestDrone");
-  const manifestSpeed = document.getElementById("manifestSpeed");
-  const manifestScaleRating = document.getElementById("manifestScaleRating");
-
-  const updateLiveManifest = () => {
-    const selectedService = serviceInput.value || "Photography";
-    const hours = hoursRange.value;
-    const droneActive = addDrone.checked;
-    const expressActive = addExpedited.checked;
-
-    hoursDisplay.innerText = `${hours} Hours`;
-    manifestService.innerText = selectedService;
-    manifestHours.innerText = `${hours} Hours Session`;
-    manifestDrone.innerText = droneActive ? "Cinematic FPV Unit Included" : "Excluded";
-    manifestSpeed.innerText = expressActive ? "Express Priority (48h Master)" : "Standard (Fine-Art Polish)";
-
-    let score = parseInt(hours);
-    if (droneActive) score += 3;
-    if (expressActive) score += 2;
-
-    if (score <= 5) {
-      manifestScaleRating.innerText = "Essential Studio Session";
-    } else if (score <= 8) {
-      manifestScaleRating.innerText = "Premium Studio Editorial";
-    } else if (score <= 12) {
-      manifestScaleRating.innerText = "Signature Cinematic Collection";
+ 
+  // SCROLL REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('active'); });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+ 
+  // LIGHTBOX
+  const lightbox = document.getElementById('lightbox');
+  const lbTarget = document.getElementById('lb-target');
+  let currentIdx = -1;
+ 
+  const openLightbox = idx => {
+    currentIdx = idx;
+    const item = galleryItems[idx];
+    const type = item.dataset.type;
+    const src = item.dataset.src;
+    if (type === 'img') {
+      lbTarget.innerHTML = `<img id="lb-media" src="${src}" alt="Franko Xhafi">`;
     } else {
-      manifestScaleRating.innerText = "Elite Director's Cut Showcase";
+      lbTarget.innerHTML = `<video id="lb-media" autoplay loop playsinline controls style="max-height:82vh;width:100%"><source src="${src}" type="video/mp4"></video>`;
+      const v = lbTarget.querySelector('video');
+      if (v) { v.muted = false; v.volume = 0.7; }
     }
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
   };
-
-  serviceInput.addEventListener("change", updateLiveManifest);
-  hoursRange.addEventListener("input", updateLiveManifest);
-  addDrone.addEventListener("change", updateLiveManifest);
-  addExpedited.addEventListener("change", updateLiveManifest);
-
-  updateLiveManifest(); // Initialize right away
-
-  // 6. EMAILJS DISPATCH HANDLING WITH BRIEF INJECTION
-  if (typeof emailjs !== "undefined") {
-    emailjs.init({ publicKey: "v0veIHszdkMD9uQDR" });
-  }
-
-  const form = document.getElementById("bookingForm");
-  const msg = document.getElementById("bookingMessage");
-  const btn = document.querySelector(".submit-btn");
-
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      btn.disabled = true;
-      btn.innerText = "Sending Request...";
-      btn.style.opacity = "0.6";
-      
-      const params = {
-        from_name: document.getElementById("name").value,
-        reply_to: document.getElementById("email").value,
-        phone_number: document.getElementById("phone").value,
-        selected_service: serviceInput.value,
-        requested_date: document.getElementById("date").value,
-        detailed_message: `
-          --- PROJECT PLANNER BRIEF ---
-          Production Style: ${serviceInput.value}
-          Duration Focus: ${hoursRange.value} Hours
-          Cinematic FPV Drone: ${addDrone.checked ? "YES" : "NO"}
-          48hr Rush Post-Prod: ${addExpedited.checked ? "YES" : "NO"}
-          Package Classification: ${manifestScaleRating.innerText}
-          --------------------------------
-          User Notes: ${document.getElementById("message").value}
-        `
-      };
-
-      emailjs.send("service_rjm83d9", "template_5z7z9j9", params)
+ 
+  const closeLightbox = () => {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+    setTimeout(() => { lbTarget.innerHTML = ''; currentIdx = -1; }, 400);
+  };
+ 
+  galleryItems.forEach((item, i) => item.addEventListener('click', () => openLightbox(i)));
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    openLightbox((currentIdx - 1 + galleryItems.length) % galleryItems.length);
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    openLightbox((currentIdx + 1) % galleryItems.length);
+  });
+  window.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') openLightbox((currentIdx + 1) % galleryItems.length);
+    if (e.key === 'ArrowLeft') openLightbox((currentIdx - 1 + galleryItems.length) % galleryItems.length);
+  });
+ 
+  // BOOKING PLANNER
+  const fservice = document.getElementById('fservice');
+  const fhours = document.getElementById('fhours');
+  const hrLabel = document.getElementById('hrLabel');
+  const sService = document.getElementById('sService');
+  const sHours = document.getElementById('sHours');
+  const sDrone = document.getElementById('sDrone');
+  const sSpeed = document.getElementById('sSpeed');
+  const sTier = document.getElementById('sTier');
+  let drone = false, exp = false;
+ 
+  const tiers = { 2:'Essential Session', 3:'Essential Session', 4:'Premium Editorial', 5:'Premium Editorial', 6:'Premium Editorial', 7:'Signature Collection', 8:'Signature Collection', 9:'Signature Collection', 10:'Elite Director Cut', 11:'Elite Director Cut', 12:'Elite Director Cut' };
+ 
+  const updateSummary = () => {
+    sService.textContent = fservice.value;
+    const h = parseInt(fhours.value);
+    hrLabel.textContent = h + ' hours';
+    sHours.textContent = h + ' hours';
+    sDrone.textContent = drone ? 'FPV Unit Included' : 'Not included';
+    sSpeed.textContent = exp ? 'Express 48h' : 'Standard';
+    const score = Math.min(12, Math.max(2, h + (drone ? 3 : 0) + (exp ? 2 : 0)));
+    sTier.textContent = tiers[score] || 'Elite Director Cut';
+  };
+ 
+  fservice.addEventListener('change', updateSummary);
+  fhours.addEventListener('input', updateSummary);
+  document.getElementById('cbDroneItem').addEventListener('click', () => {
+    drone = !drone;
+    document.getElementById('cbDroneBox').classList.toggle('checked', drone);
+    updateSummary();
+  });
+  document.getElementById('cbExpItem').addEventListener('click', () => {
+    exp = !exp;
+    document.getElementById('cbExpBox').classList.toggle('checked', exp);
+    updateSummary();
+  });
+  updateSummary();
+ 
+  // EMAILJS SUBMIT
+  if (typeof emailjs !== 'undefined') emailjs.init({ publicKey: 'v0veIHszdkMD9uQDR' });
+ 
+  const form = document.getElementById('bookingForm');
+  const msgEl = document.getElementById('msg');
+  const submitBtn = document.getElementById('submitBtn');
+ 
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+ 
+    const params = {
+      from_name: document.getElementById('fname').value,
+      reply_to: document.getElementById('femail').value,
+      phone_number: document.getElementById('fphone').value,
+      selected_service: fservice.value,
+      requested_date: document.getElementById('fdate').value,
+      detailed_message: `Production: ${fservice.value}\nDuration: ${fhours.value}h\nDrone: ${drone ? 'Yes' : 'No'}\nExpress: ${exp ? 'Yes' : 'No'}\nTier: ${sTier.textContent}\n\nNotes:\n${document.getElementById('fmsg').value}`
+    };
+ 
+    if (typeof emailjs !== 'undefined') {
+      emailjs.send('service_rjm83d9', 'template_5z7z9j9', params)
         .then(() => {
-          msg.style.color = "#25D366";
-          msg.innerText = "Thank you! Your custom brief has been securely delivered to Franko.";
+          msgEl.style.color = 'var(--gold)';
+          msgEl.textContent = 'Request sent — Franko will be in touch soon.';
           form.reset();
-          updateLiveManifest();
+          drone = false; exp = false;
+          document.getElementById('cbDroneBox').classList.remove('checked');
+          document.getElementById('cbExpBox').classList.remove('checked');
+          updateSummary();
         })
-        .catch((error) => {
-          console.error("Direct Script Error:", error);
-          msg.style.color = "#ff4a4a";
-          msg.innerText = "Error sending message. Please try WhatsApp.";
+        .catch(() => {
+          msgEl.style.color = '#e04a4a';
+          msgEl.textContent = 'Could not send — please try WhatsApp below.';
         })
         .finally(() => {
-          btn.disabled = false;
-          btn.innerText = "Send Booking Request";
-          btn.style.opacity = "1";
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Request';
         });
-    });
-  }
+    } else {
+      msgEl.style.color = 'var(--gold)';
+      msgEl.textContent = 'Received — use WhatsApp for fastest reply.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Request';
+    }
+  });
+ 
 });
 </script>
-
 </body>
 </html>
